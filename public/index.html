@@ -60,6 +60,16 @@
         </div>
         <div class="header-right">
           <a class="header-link" href="https://primes.killergeeks.com">Prime Studio &#8599;</a>
+          <button type="button" id="share-site-btn" class="share-trigger" aria-haspopup="dialog" aria-controls="share-modal">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="18" cy="5" r="3" />
+              <circle cx="6" cy="12" r="3" />
+              <circle cx="18" cy="19" r="3" />
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+            </svg>
+            <span>Share</span>
+          </button>
           <span id="game-count" class="project-count">01 Game</span>
         </div>
       </div>
@@ -136,6 +146,33 @@
         </section>
       </div>
     </main>
+
+    <div id="share-modal" class="share-backdrop" role="dialog" aria-modal="true" aria-labelledby="share-modal-title" hidden>
+      <div class="share-dialog">
+        <div class="share-dialog-head">
+          <div>
+            <p class="share-kicker">DIRECT SOCIAL SHARING</p>
+            <h2 id="share-modal-title">Share KillerGeeks Play</h2>
+          </div>
+          <button type="button" id="share-modal-close" class="share-close" aria-label="Close share dialog">&times;</button>
+        </div>
+        <div class="share-url-row">
+          <input id="share-url-input" type="text" readonly value="https://play.killergeeks.com/" aria-label="Shareable site URL" />
+          <button type="button" id="share-copy-link" class="share-action-btn primary">Copy Link</button>
+          <button type="button" id="share-native-btn" class="share-action-btn" hidden>Share…</button>
+        </div>
+        <div class="share-platforms" role="group" aria-label="Share directly to social platforms">
+          <a id="share-x" class="share-pill x" target="_blank" rel="noopener noreferrer">X</a>
+          <a id="share-fb" class="share-pill facebook" target="_blank" rel="noopener noreferrer">Facebook</a>
+          <a id="share-reddit" class="share-pill reddit" target="_blank" rel="noopener noreferrer">Reddit</a>
+          <a id="share-bsky" class="share-pill bluesky" target="_blank" rel="noopener noreferrer">Bluesky</a>
+          <a id="share-wa" class="share-pill whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a id="share-sms" class="share-pill sms">SMS</a>
+          <button type="button" id="share-discord" class="share-pill discord">Discord</button>
+        </div>
+        <p id="share-feedback" class="share-feedback" role="status" aria-live="polite"></p>
+      </div>
+    </div>
 
     <footer class="site-footer">
       <div class="container footer-inner">

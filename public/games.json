@@ -1,0 +1,18 @@
+[
+  {
+    "id": "prime-quest",
+    "index": "01",
+    "name": "Prime Quest",
+    "path": "play.killergeeks.com/quest",
+    "url": "/quest/",
+    "status": "live",
+    "description": "Deterministic zero-RNG roguelike carved directly from prime walks — explore rotatable 90° & 60° Hex dungeons, 3D First-Person POV, Hero Skills, QR Save Passes, and verified global leaderboards.",
+    "tags": ["Roguelike", "Zero-RNG Primes", "Isometric & 3D POV", "QR Save"],
+    "icon": "quest",
+    "editions": [
+      { "label": "Classic Crypt", "url": "/quest/" },
+      { "label": "Christmas Edition", "url": "/quest/?theme=christmas" },
+      { "label": "Chisai’s Puppy Quest", "url": "/quest/?theme=chisai" }
+    ]
+  }
+]

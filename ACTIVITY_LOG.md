@@ -1,0 +1,3 @@
+# Activity Log
+
+- **2026-12-25 · Stage 0–3 Bootstrap (`main`)**: Created public repo `blotto/killergeeks-play`, built KillerGeeks-styled arcade gallery landing page (`public/index.html`, `public/styles.css`, `public/app.js`, `public/games.json`) with **Prime Quest** (`/quest/`) as Game `01` plus Classic/Christmas/Chisai edition quick links, implemented zero-dependency Node 22 subpath reverse proxy (`server/index.ts`) forwarding `X-Forwarded-Host` and `X-Forwarded-Prefix`, generated full favicon pack and `1200×630` PNG OG card, and added Vitest integration tests (`tests/server.test.ts`), multi-stage non-root `Dockerfile`, and GitHub Actions CI.

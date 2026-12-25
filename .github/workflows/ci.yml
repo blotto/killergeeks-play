@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    name: Lint, Typecheck, Test, Build & Container Smoke
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - name: Docker build & live HTTP smoke check
+        run: |
+          docker build -t killergeeks-play:ci .
+          docker run -d --name play-ci -p 18080:8080 killergeeks-play:ci
+          sleep 2
+          curl -fsS http://127.0.0.1:18080/api/health | grep '"ok":true'
+          curl -fsS http://127.0.0.1:18080/ | grep 'KillerGeeks Play'
+          docker rm -f play-ci

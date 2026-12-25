@@ -1,0 +1,28 @@
+{
+  "name": "killergeeks-play",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "KillerGeeks Play — Arcade gallery and subpath router for play.killergeeks.com",
+  "scripts": {
+    "dev": "tsc && node dist-server/server/index.js",
+    "build": "tsc",
+    "start": "node dist-server/server/index.js",
+    "lint": "eslint . --max-warnings=0",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "gen:assets": "node scripts/generate-assets.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.18.0",
+    "@types/node": "^22.10.5",
+    "eslint": "^9.18.0",
+    "globals": "^15.14.0",
+    "typescript": "^5.7.3",
+    "typescript-eslint": "^8.20.0",
+    "vitest": "^3.0.4"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

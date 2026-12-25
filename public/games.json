@@ -2,7 +2,7 @@
   {
     "id": "prime-quest",
     "index": "01",
-    "name": "Prime Quest",
+    "name": "Dungeon Quest",
     "path": "play.killergeeks.com/quest",
     "url": "/quest/",
     "status": "live",
@@ -18,7 +18,7 @@
   {
     "id": "prime-desert",
     "index": "02",
-    "name": "Prime Desert: Space Survival",
+    "name": "Space Survival",
     "path": "play.killergeeks.com/space-survival",
     "url": "/space-survival/",
     "status": "live",

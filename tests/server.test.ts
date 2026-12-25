@@ -51,9 +51,9 @@ describe('KillerGeeks Play gateway & /quest + /space-survival reverse proxy', ()
     expect(homeRes.status).toBe(200);
     const html = await homeRes.text();
     expect(html).toContain('KillerGeeks Play');
-    expect(html).toContain('Prime Quest');
+    expect(html).toContain('Dungeon Quest');
     expect(html).toContain('href="/quest/"');
-    expect(html).toContain('Prime Desert: Space Survival');
+    expect(html).toContain('Space Survival');
     expect(html).toContain('href="/space-survival/"');
 
     const healthRes = await fetch(`${playBaseUrl}/api/health`);

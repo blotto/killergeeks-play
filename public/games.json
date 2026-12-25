@@ -22,8 +22,8 @@
     "path": "play.killergeeks.com/space-survival",
     "url": "/space-survival/",
     "status": "live",
-    "description": "Pilot a starfighter across endless Prime Desert space sectors — manage Fuel across scorching Desert Rifts, refuel at Fuel Oases, fly rotatable Isometric & 3D Cockpit POV, unlock Pilot Skills, and conquer the #31,397 Boss Canyon.",
-    "tags": ["Space Survival", "Fuel Strategy", "3D Cockpit POV", "QR Save"],
+    "description": "Retro Left-to-Right endless-runner spacecraft game along the number line — refuel at glowing prime beacons, blast composite asteroids, coast-glide through the 31,397 Boss Canyon, and toggle 2D Side-Scroller or 3D Cockpit Trench POV.",
+    "tags": ["Endless Runner", "Space Shooter", "3D Trench POV", "QR Save"],
     "icon": "space",
     "editions": [
       { "label": "Classic Space Desert", "url": "/space-survival/" },

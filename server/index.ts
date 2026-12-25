@@ -26,6 +26,9 @@ const SERVICE_NAME = 'killergeeks-play';
 const SERVICE_VERSION = '1.0.0';
 const DEFAULT_QUEST_UPSTREAM =
   process.env.QUEST_UPSTREAM_URL ?? 'https://prime-roguelike-523750734001.us-east1.run.app';
+const DEFAULT_SPACE_SURVIVAL_UPSTREAM =
+  process.env.SPACE_SURVIVAL_UPSTREAM_URL ??
+  'https://prime-space-survival-523750734001.us-east1.run.app';
 
 const currentDir = resolve(fileURLToPath(new URL('.', import.meta.url)));
 const defaultPublicDir =
@@ -225,6 +228,7 @@ export function createPlayServer(options: PlayServerOptions = {}): Server {
   const publicDir = options.publicDir ?? defaultPublicDir;
   const routes: readonly ProxyRoute[] = options.routes ?? [
     { prefix: '/quest', upstream: DEFAULT_QUEST_UPSTREAM },
+    { prefix: '/space-survival', upstream: DEFAULT_SPACE_SURVIVAL_UPSTREAM },
   ];
 
   return createServer((req, res) => {

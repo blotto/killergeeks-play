@@ -23,6 +23,32 @@ const ICONS = {
       <path d="M98 112H122L125 103L116 108L110 100L104 108L95 103L98 112Z" fill="#f5b952" />
     </svg>
   `,
+  space: `
+    <svg viewBox="0 0 220 140" fill="none" role="img" aria-label="Prime Desert space survival starfighter emblem" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#f1f2f5" opacity="0.4">
+        <circle cx="38" cy="28" r="1.6" />
+        <circle cx="178" cy="24" r="1.8" />
+        <circle cx="192" cy="96" r="1.4" />
+        <circle cx="44" cy="112" r="1.6" />
+        <circle cx="142" cy="18" r="1.2" />
+      </g>
+      <!-- Amber solar desert rift ring -->
+      <ellipse cx="110" cy="74" rx="74" ry="30" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6 5" opacity="0.55" />
+      <!-- Fuel Oasis orb -->
+      <circle cx="164" cy="54" r="9" fill="#f59e0b" opacity="0.25" />
+      <circle cx="164" cy="54" r="5" fill="#fde047" stroke="#f59e0b" stroke-width="1.5" />
+      <!-- Thruster trail -->
+      <path d="M54 96L88 78" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" opacity="0.8" />
+      <path d="M64 91L88 78" stroke="#fef08a" stroke-width="2" stroke-linecap="round" />
+      <!-- Sleek Starfighter hull -->
+      <path d="M138 48L98 64L84 78L98 86L120 78L138 48Z" fill="#38bdf8" stroke="#f8fafc" stroke-width="1.8" stroke-linejoin="round" />
+      <path d="M98 64L80 62L88 74Z" fill="#f59e0b" />
+      <path d="M108 82L108 98L94 86Z" fill="#f59e0b" />
+      <circle cx="114" cy="66" r="4.5" fill="#0f172a" stroke="#e0f2fe" stroke-width="1.5" />
+      <!-- 31,397 Supernova beacon -->
+      <polygon points="110,110 114,118 122,120 114,122 110,130 106,122 98,120 106,118" fill="#a78bfa" />
+    </svg>
+  `,
   arcade: `
     <svg viewBox="0 0 120 100" fill="none" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
       <rect x="14" y="14" width="92" height="72" rx="10" stroke="#343b4d" stroke-width="2.5" />

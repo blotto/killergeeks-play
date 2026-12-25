@@ -14,5 +14,21 @@
       { "label": "Christmas Edition", "url": "/quest/?theme=christmas" },
       { "label": "Chisai’s Puppy Quest", "url": "/quest/?theme=chisai" }
     ]
+  },
+  {
+    "id": "prime-desert",
+    "index": "02",
+    "name": "Prime Desert: Space Survival",
+    "path": "play.killergeeks.com/space-survival",
+    "url": "/space-survival/",
+    "status": "live",
+    "description": "Pilot a starfighter across endless Prime Desert space sectors — manage Fuel across scorching Desert Rifts, refuel at Fuel Oases, fly rotatable Isometric & 3D Cockpit POV, unlock Pilot Skills, and conquer the #31,397 Boss Canyon.",
+    "tags": ["Space Survival", "Fuel Strategy", "3D Cockpit POV", "QR Save"],
+    "icon": "space",
+    "editions": [
+      { "label": "Classic Space Desert", "url": "/space-survival/" },
+      { "label": "Santa’s Star Sleigh", "url": "/space-survival/?theme=christmas" },
+      { "label": "Astro-Chisai Space Odyssey", "url": "/space-survival/?theme=chisai" }
+    ]
   }
 ]

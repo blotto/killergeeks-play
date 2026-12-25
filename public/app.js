@@ -112,3 +112,109 @@ async function hydrateGames() {
 }
 
 hydrateGames();
+
+function initShareModal() {
+  const openBtn = document.getElementById("share-site-btn");
+  const modal = document.getElementById("share-modal");
+  const closeBtn = document.getElementById("share-modal-close");
+  const urlInput = document.getElementById("share-url-input");
+  const copyBtn = document.getElementById("share-copy-link");
+  const nativeBtn = document.getElementById("share-native-btn");
+  const discordBtn = document.getElementById("share-discord");
+  const feedback = document.getElementById("share-feedback");
+  if (!openBtn || !modal) return;
+
+  const shareUrl = `${window.location.origin}/`;
+  const shareTitle = "KillerGeeks Play — Zero-Sign-In Browser Arcade";
+  const shareText =
+    "Play deterministic zero-RNG math & roguelike games straight in your browser at KillerGeeks Play:";
+  const discordMd = `**${shareTitle}**\n> ${shareText}\n${shareUrl}`;
+
+  if (urlInput) urlInput.value = shareUrl;
+
+  const setHref = (id, href) => {
+    const el = document.getElementById(id);
+    if (el) el.setAttribute("href", href);
+  };
+  setHref(
+    "share-x",
+    `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(shareUrl)}&hashtags=KillerGeeks,IndieGames`,
+  );
+  setHref(
+    "share-fb",
+    `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`,
+  );
+  setHref(
+    "share-reddit",
+    `https://www.reddit.com/submit?url=${encodeURIComponent(shareUrl)}&title=${encodeURIComponent(shareTitle)}`,
+  );
+  setHref(
+    "share-bsky",
+    `https://bsky.app/intent/compose?text=${encodeURIComponent(`${shareText}\n${shareUrl}`)}`,
+  );
+  setHref(
+    "share-wa",
+    `https://wa.me/?text=${encodeURIComponent(`${shareText}\n${shareUrl}`)}`,
+  );
+  setHref("share-sms", `sms:?&body=${encodeURIComponent(`${shareText} ${shareUrl}`)}`);
+
+  const flash = (msg) => {
+    if (!feedback) return;
+    feedback.textContent = msg;
+    window.setTimeout(() => {
+      if (feedback.textContent === msg) feedback.textContent = "";
+    }, 2400);
+  };
+
+  const openModal = () => {
+    modal.hidden = false;
+    closeBtn?.focus();
+  };
+  const closeModal = () => {
+    modal.hidden = true;
+    openBtn.focus();
+  };
+
+  openBtn.addEventListener("click", openModal);
+  closeBtn?.addEventListener("click", closeModal);
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) closeModal();
+  });
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !modal.hidden) closeModal();
+  });
+
+  copyBtn?.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      flash("Site link copied to clipboard!");
+    } catch {
+      urlInput?.select();
+      flash("Select & copy the link above.");
+    }
+  });
+
+  discordBtn?.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(discordMd);
+      flash("Discord message copied — paste in any channel!");
+    } catch {
+      flash("Clipboard blocked — copy the link above.");
+    }
+  });
+
+  if (nativeBtn && typeof navigator.share === "function") {
+    nativeBtn.hidden = false;
+    nativeBtn.addEventListener("click", async () => {
+      try {
+        await navigator.share({ title: shareTitle, text: shareText, url: shareUrl });
+        flash("Shared!");
+      } catch {
+        // User canceled OS share sheet
+      }
+    });
+  }
+}
+
+initShareModal();
+

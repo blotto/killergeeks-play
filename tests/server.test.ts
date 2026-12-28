@@ -151,4 +151,71 @@ describe('KillerGeeks Play gateway & /quest + /space-survival reverse proxy', ()
     expect(spacePostData.forwardedPrefix).toBe('/space-survival');
     expect(spacePostData.body).toContain('PILOT');
   });
+
+  it('strips untrusted visitor proxy headers and forwards rightmost X-Forwarded-For with shared secret (#137)', async () => {
+    const secret = 'test-shared-secret-0123456789abcdef';
+    const echoServer = createServer((req, res) => {
+      res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+      res.end(
+        JSON.stringify({
+          clientIp: req.headers['x-killergeeks-client-ip'] ?? null,
+          proxySecret: req.headers['x-killergeeks-proxy-secret'] ?? null,
+          xff: req.headers['x-forwarded-for'] ?? null,
+        }),
+      );
+    });
+    await new Promise<void>((r) => echoServer.listen(0, '127.0.0.1', () => r()));
+    const echoPort = (echoServer.address() as AddressInfo).port;
+
+    const authedProxy = createPlayServer({
+      proxySharedSecret: secret,
+      routes: [{ prefix: '/quest', upstream: `http://127.0.0.1:${echoPort}` }],
+    });
+    const unauthedProxy = createPlayServer({
+      proxySharedSecret: '',
+      routes: [{ prefix: '/quest', upstream: `http://127.0.0.1:${echoPort}` }],
+    });
+    await new Promise<void>((r) => authedProxy.listen(0, '127.0.0.1', () => r()));
+    await new Promise<void>((r) => unauthedProxy.listen(0, '127.0.0.1', () => r()));
+    const authedPort = (authedProxy.address() as AddressInfo).port;
+    const unauthedPort = (unauthedProxy.address() as AddressInfo).port;
+
+    try {
+      // 1. Visitor spoofs leftmost XFF AND spoofs internal headers -> proxy takes rightmost XFF & overwrites headers!
+      const res1 = await fetch(`http://127.0.0.1:${authedPort}/quest/api/level-ranks`, {
+        headers: {
+          'X-Forwarded-For': '9.9.9.9, 203.0.113.42',
+          'X-Killergeeks-Client-IP': '1.1.1.1',
+          'X-Killergeeks-Proxy-Secret': 'wrong-secret',
+        },
+      });
+      expect(res1.status).toBe(200);
+      const data1 = (await res1.json()) as {
+        clientIp: string | null;
+        proxySecret: string | null;
+      };
+      expect(data1.clientIp).toBe('203.0.113.42');
+      expect(data1.proxySecret).toBe(secret);
+
+      // 2. When no secret is configured, proxy STILL strips any spoofed visitor headers!
+      const res2 = await fetch(`http://127.0.0.1:${unauthedPort}/quest/api/level-ranks`, {
+        headers: {
+          'X-Forwarded-For': '203.0.113.42',
+          'X-Killergeeks-Client-IP': '1.1.1.1',
+          'X-Killergeeks-Proxy-Secret': 'spoofed-secret-0123456789',
+        },
+      });
+      expect(res2.status).toBe(200);
+      const data2 = (await res2.json()) as {
+        clientIp: string | null;
+        proxySecret: string | null;
+      };
+      expect(data2.clientIp).toBeNull();
+      expect(data2.proxySecret).toBeNull();
+    } finally {
+      await new Promise<void>((r) => authedProxy.close(() => r()));
+      await new Promise<void>((r) => unauthedProxy.close(() => r()));
+      await new Promise<void>((r) => echoServer.close(() => r()));
+    }
+  });
 });

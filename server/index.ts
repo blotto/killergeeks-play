@@ -20,10 +20,16 @@ export interface ProxyRoute {
 export interface PlayServerOptions {
   publicDir?: string;
   routes?: readonly ProxyRoute[];
+  /** Shared secret attached with the real client IP on upstream proxy requests (#137). */
+  proxySharedSecret?: string;
 }
 
+export const TRUSTED_CLIENT_IP_HEADER = 'x-killergeeks-client-ip';
+export const TRUSTED_PROXY_SECRET_HEADER = 'x-killergeeks-proxy-secret';
+export const MIN_PROXY_SHARED_SECRET_LEN = 16;
+
 const SERVICE_NAME = 'killergeeks-play';
-const SERVICE_VERSION = '1.0.0';
+const SERVICE_VERSION = '1.1.0';
 const DEFAULT_QUEST_UPSTREAM =
   process.env.QUEST_UPSTREAM_URL ?? 'https://prime-roguelike-523750734001.us-east1.run.app';
 const DEFAULT_SPACE_SURVIVAL_UPSTREAM =
@@ -137,11 +143,27 @@ function serveStaticFile(res: ServerResponse, filePath: string, method: string):
   res.end(content);
 }
 
+function extractIncomingClientIp(req: IncomingMessage): string {
+  const rawXff = req.headers['x-forwarded-for'];
+  const xffText = Array.isArray(rawXff) ? rawXff.join(',') : (rawXff ?? '');
+  if (xffText.length > 0) {
+    const parts = xffText
+      .split(',')
+      .map((s) => s.trim())
+      .filter((s) => s.length > 0);
+    if (parts.length > 0) {
+      return parts[parts.length - 1]!;
+    }
+  }
+  return req.socket.remoteAddress ?? 'unknown';
+}
+
 function proxyRequest(
   req: IncomingMessage,
   res: ServerResponse,
   route: ProxyRoute,
   strippedPathWithQuery: string,
+  proxySecret: string,
 ): void {
   const upstreamUrl = new URL(strippedPathWithQuery, route.upstream);
   const isHttps = upstreamUrl.protocol === 'https:';
@@ -152,6 +174,8 @@ function proxyRequest(
     if (val === undefined) continue;
     const lower = key.toLowerCase();
     if (HOP_BY_HOP_HEADERS.has(lower)) continue;
+    // Always strip any visitor-supplied copies of our internal trusted proxy headers (#137)
+    if (lower === TRUSTED_CLIENT_IP_HEADER || lower === TRUSTED_PROXY_SECRET_HEADER) continue;
     forwardHeaders[lower] = val;
   }
 
@@ -167,6 +191,10 @@ function proxyRequest(
   forwardHeaders['x-forwarded-host'] = incomingHost;
   forwardHeaders['x-forwarded-proto'] = incomingProto;
   forwardHeaders['x-forwarded-prefix'] = route.prefix;
+  if (proxySecret.length >= MIN_PROXY_SHARED_SECRET_LEN) {
+    forwardHeaders[TRUSTED_CLIENT_IP_HEADER] = extractIncomingClientIp(req);
+    forwardHeaders[TRUSTED_PROXY_SECRET_HEADER] = proxySecret;
+  }
   // Avoid double-compression mismatches when streaming through the proxy
   delete forwardHeaders['accept-encoding'];
 
@@ -226,6 +254,11 @@ function proxyRequest(
 
 export function createPlayServer(options: PlayServerOptions = {}): Server {
   const publicDir = options.publicDir ?? defaultPublicDir;
+  const proxySecret = (
+    options.proxySharedSecret !== undefined
+      ? options.proxySharedSecret
+      : (process.env.PROXY_SHARED_SECRET ?? '')
+  ).trim();
   const routes: readonly ProxyRoute[] = options.routes ?? [
     { prefix: '/quest', upstream: DEFAULT_QUEST_UPSTREAM },
     { prefix: '/space-survival', upstream: DEFAULT_SPACE_SURVIVAL_UPSTREAM },
@@ -268,7 +301,7 @@ export function createPlayServer(options: PlayServerOptions = {}): Server {
       }
       if (pathname.startsWith(`${route.prefix}/`)) {
         const strippedPath = pathname.slice(route.prefix.length) || '/';
-        proxyRequest(req, res, route, `${strippedPath}${parsed.search}`);
+        proxyRequest(req, res, route, `${strippedPath}${parsed.search}`, proxySecret);
         return;
       }
     }
